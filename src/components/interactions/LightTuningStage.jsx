@@ -4,50 +4,57 @@ import InteractiveCueBadge from './InteractiveCueBadge';
 
 const LIGHT_MODES = [
   {
-    id: 'morning',
-    name: 'Morning',
-    kelvin: '6000K Crisp Morning Daylight',
-    useCase: 'Morning focus, study & kitchen clarity',
-    glowColor: 'rgba(186, 230, 253, 0.36)',
-    bulbColor: '#E0F2FE',
-    ringColor: '#38BDF8',
-    badgeClass: 'bg-sky-400/15 text-sky-300 border-sky-400/40',
-  },
-  {
-    id: 'evening',
-    name: 'Evening',
+    id: 'warm',
+    name: 'Warm White',
     kelvin: '2700K Warm Evening Amber',
-    useCase: 'Evening relaxation, dining & lounge ambience',
-    glowColor: 'rgba(245, 158, 11, 0.38)',
-    bulbColor: '#FDE68A',
+    useCase: 'Evening relaxation, dining & cozy lounge ambience',
+    glowColor: 'rgba(245, 158, 11, 0.44)',
+    stageTint: 'rgba(245, 158, 11, 0.14)',
+    bulbColor: '#FCD34D',
     ringColor: '#F59E0B',
+    kelvinClass: 'text-amber-400',
     badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
   },
   {
-    id: 'night',
-    name: 'Night',
-    kelvin: '2200K Soft Night Sanctuary',
-    useCase: 'Cozy night wind-down & low-glare bedroom comfort',
-    glowColor: 'rgba(56, 189, 248, 0.30)',
+    id: 'daylight',
+    name: 'Natural Daylight',
+    kelvin: '4000K Balanced Neutral Daylight',
+    useCase: 'Between warm & cool — natural living & true interior colours',
+    glowColor: 'rgba(255, 247, 224, 0.38)',
+    stageTint: 'rgba(255, 249, 232, 0.12)',
+    bulbColor: '#FFFBEB',
+    ringColor: '#FEF3C7',
+    kelvinClass: 'text-amber-100',
+    badgeClass: 'bg-amber-50/15 text-amber-50 border-amber-100/40',
+  },
+  {
+    id: 'cool',
+    name: 'Cool White',
+    kelvin: '6500K Crisp Cool Illumination',
+    useCase: 'Morning focus, study, workspace & kitchen clarity',
+    glowColor: 'rgba(56, 189, 248, 0.42)',
+    stageTint: 'rgba(56, 189, 248, 0.14)',
     bulbColor: '#BAE6FD',
-    ringColor: '#00D2FF',
-    badgeClass: 'bg-cyan-400/15 text-cyan-200 border-cyan-400/40',
+    ringColor: '#38BDF8',
+    kelvinClass: 'text-sky-300',
+    badgeClass: 'bg-sky-400/15 text-sky-300 border-sky-400/40',
   },
 ];
 
 /**
  * @Interaction2 — Light-Tuning Hover / Tap Demo
- * Dark stage with 3 bulb icons (Daylight / Warm White / Cool White).
+ * Dark stage with 3 bulb icons (Warm White / Natural Daylight / Cool White).
  * Hovering (or tapping on mobile/tablet) a bulb floods the surrounding stage with that exact light tone.
  */
 export default function LightTuningStage() {
-  const [activeTone, setActiveTone] = useState(LIGHT_MODES[1]); // default Warm White
+  const [activeTone, setActiveTone] = useState(LIGHT_MODES[1]); // default Natural Daylight (4000K)
 
   return (
     <div
       className="relative rounded-3xl border border-white/15 bg-charcoal-950 p-6 sm:p-10 overflow-hidden transition-all duration-500"
       style={{
         boxShadow: `inset 0 0 120px ${activeTone.glowColor}`,
+        backgroundImage: `radial-gradient(ellipse 85% 65% at 50% 0%, ${activeTone.glowColor}, ${activeTone.stageTint} 48%, transparent 82%)`,
       }}
     >
       {/* Dynamic Flood Stage Overlay */}
@@ -84,9 +91,17 @@ export default function LightTuningStage() {
                 onFocus={() => setActiveTone(mode)}
                 onClick={() => setActiveTone(mode)}
                 aria-pressed={isSelected}
+                style={
+                  isSelected
+                    ? {
+                        borderColor: mode.ringColor,
+                        boxShadow: `0 12px 36px rgba(0,0,0,0.45), 0 0 28px ${mode.glowColor}`,
+                      }
+                    : undefined
+                }
                 className={`group relative min-h-[140px] p-5 rounded-2xl border text-left transition-all duration-300 flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-charcoal-900/90 border-white/40 scale-[1.02] shadow-2xl'
+                    ? 'bg-charcoal-900/90 scale-[1.02]'
                     : 'bg-charcoal-900/50 border-white/10 hover:border-white/25'
                 }`}
               >
@@ -113,7 +128,7 @@ export default function LightTuningStage() {
 
                 <div className="mt-4">
                   <div className="text-base font-display font-bold text-white">{mode.name}</div>
-                  <div className="text-xs font-medium text-amber-gold/90 mt-0.5">{mode.kelvin}</div>
+                  <div className={`text-xs font-medium mt-0.5 ${mode.kelvinClass}`}>{mode.kelvin}</div>
                   <div className="text-xs text-slate-300 mt-1">{mode.useCase}</div>
                 </div>
               </button>

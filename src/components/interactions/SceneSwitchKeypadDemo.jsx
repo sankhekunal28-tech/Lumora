@@ -291,14 +291,15 @@ export default function SceneSwitchKeypadDemo() {
         }
       `}</style>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
         {/* ===================================================================== */}
-        {/* LEFT COLUMN: EXACT 1:1 LUMORA SMART KEYPAD REPLICA + SCENE CARDS      */}
+        {/* LEFT COLUMN (Desktop) / BELOW LIVE PREVIEW (Mobile):                  */}
+        {/* EXACT 1:1 LUMORA SMART KEYPAD REPLICA + SCENE CARDS                   */}
         {/* ===================================================================== */}
-        <div className="lg:col-span-5 min-w-0 w-full flex flex-col items-center space-y-6">
+        <div className="order-2 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:row-span-2 min-w-0 w-full flex flex-col items-center space-y-3.5 lg:space-y-6">
           {/* 1:1 Architectural Hardware Replica of the Attached Keypad Reference Image */}
           <div className="w-full min-w-0">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-slate-300">
+            <div className="mb-2 lg:mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-slate-300">
               <InteractiveCueBadge text="Click any keypad button to try" accent="amber" />
               <span className="text-slate-400">
                 {activeSceneKey === 'exit' ? 'All Off' : `${activeControlMode}: ${acTemp}°C`}
@@ -719,9 +720,9 @@ export default function SceneSwitchKeypadDemo() {
             </div>
           </div>
 
-          {/* 4 Independent Clickable Scene Cards with Required Titles & Descriptions */}
+          {/* 4 Independent Clickable Scene Cards (2x2 compact grid on mobile so room preview stays visible in parallel) */}
           <div
-            className="w-full grid grid-cols-1 gap-2.5"
+            className="w-full grid grid-cols-2 lg:grid-cols-1 gap-2 lg:gap-2.5"
             role="group"
             aria-label="Smart Keypad Scene Selector"
           >
@@ -737,17 +738,17 @@ export default function SceneSwitchKeypadDemo() {
                   type="button"
                   onClick={() => handleSceneSelect(item.id)}
                   aria-pressed={isSelected}
-                  className={`w-full min-h-[62px] px-4 py-3 rounded-2xl border text-left transition-all duration-300 flex items-center justify-between gap-3 ${
+                  className={`w-full min-h-[52px] lg:min-h-[62px] px-3 py-2.5 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl border text-left transition-all duration-300 flex items-center justify-between gap-2 lg:gap-3 ${
                     isSelected
                       ? isAmber
-                        ? 'bg-[#131C2E] border-amber-gold shadow-[0_0_28px_rgba(245,158,11,0.25)]'
-                        : 'bg-[#0E1E36] border-cyan-electric shadow-[0_0_28px_rgba(0,210,255,0.25)]'
+                        ? 'bg-[#131C2E] border-amber-gold shadow-[0_0_24px_rgba(245,158,11,0.25)]'
+                        : 'bg-[#0E1E36] border-cyan-electric shadow-[0_0_24px_rgba(0,210,255,0.25)]'
                       : 'bg-charcoal-950/80 border-white/10 hover:border-white/25 hover:bg-charcoal-900'
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-2.5 lg:gap-3.5 min-w-0">
                     <span
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      className={`w-8 h-8 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
                         isSelected
                           ? isAmber
                             ? 'bg-amber-gold text-charcoal-950 shadow-[0_0_16px_rgba(245,158,11,0.6)]'
@@ -755,13 +756,16 @@ export default function SceneSwitchKeypadDemo() {
                           : 'bg-white/5 text-slate-300 border border-white/10'
                       }`}
                     >
-                      <Icon className="w-6 h-6" />
+                      <Icon className="w-4 h-4 lg:w-6 lg:h-6" />
                     </span>
                     <div className="min-w-0">
-                      <div className="font-display font-bold text-sm sm:text-base text-white truncate">
+                      <div className="font-display font-bold text-xs sm:text-sm lg:hidden text-white truncate">
+                        {item.shortName}
+                      </div>
+                      <div className="hidden lg:block font-display font-bold text-base text-white truncate">
                         {item.title}
                       </div>
-                      <div className="text-xs text-slate-300 line-clamp-1 mt-0.5">
+                      <div className="hidden lg:block text-xs text-slate-300 line-clamp-1 mt-0.5">
                         {item.subtitle}
                       </div>
                     </div>
@@ -770,7 +774,7 @@ export default function SceneSwitchKeypadDemo() {
                   {/* Active LED Status Indicator */}
                   <div className="flex items-center gap-2 shrink-0">
                     <span
-                      className={`text-[10px] font-mono uppercase tracking-wider hidden sm:inline ${
+                      className={`text-[10px] font-mono uppercase tracking-wider hidden lg:inline ${
                         isSelected
                           ? isAmber
                             ? 'text-amber-gold font-bold'
@@ -781,7 +785,7 @@ export default function SceneSwitchKeypadDemo() {
                       {isSelected ? 'ACTIVE' : 'CLICK TO TRY'}
                     </span>
                     <span
-                      className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      className={`w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-full transition-all duration-300 ${
                         isSelected
                           ? isAmber
                             ? 'bg-amber-gold shadow-[0_0_12px_#F59E0B] scale-110'
@@ -797,15 +801,16 @@ export default function SceneSwitchKeypadDemo() {
         </div>
 
         {/* ===================================================================== */}
-        {/* RIGHT COLUMN: REAL-TIME LIVING ROOM SCENE STAGE (16:9 / 1024x576)     */}
+        {/* RIGHT COLUMN TOP (Desktop) / STICKY TOP PREVIEW (Mobile):             */}
+        {/* REAL-TIME LIVING ROOM SCENE STAGE (16:9 / 1024x576)                   */}
         {/* ===================================================================== */}
-        <div className="lg:col-span-7 min-w-0 w-full space-y-5">
+        <div className="order-1 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 min-w-0 w-full sticky top-[72px] z-20 lg:static">
           <div
             style={{
               aspectRatio: '16 / 9',
               boxShadow: `0 25px 70px rgba(0,0,0,0.85), 0 0 45px ${scene.glowColor}`,
             }}
-            className="relative w-full rounded-3xl border border-white/15 overflow-hidden bg-charcoal-950 transition-shadow duration-700 select-none"
+            className="relative w-full rounded-2xl lg:rounded-3xl border border-white/15 overflow-hidden bg-charcoal-950 transition-shadow duration-700 select-none"
           >
             {/* Preloaded & Pixel-Aligned 4 Living Room Scene Layers (1024x576) */}
             {SCENE_ORDER.map((sceneKey) => {
@@ -1017,9 +1022,14 @@ export default function SceneSwitchKeypadDemo() {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Scene Details & System Telemetry Card Below Stage */}
-          <div className="p-5 rounded-2xl bg-charcoal-950/90 border border-white/10 space-y-3">
+        {/* ===================================================================== */}
+        {/* RIGHT COLUMN BOTTOM (Desktop) / BELOW CONTROLS (Mobile):              */}
+        {/* SCENE DETAILS & SYSTEM TELEMETRY CARD                                 */}
+        {/* ===================================================================== */}
+        <div className="order-3 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-2 min-w-0 w-full">
+          <div className="p-4 sm:p-5 rounded-2xl bg-charcoal-950/90 border border-white/10 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-mono uppercase tracking-wider text-amber-gold">
