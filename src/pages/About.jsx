@@ -17,7 +17,7 @@ export default function About() {
     <>
       <SEOHead
         title="About Us | Lumora Smart Tech — Founded 2025"
-        description="Meet Kunal Sankhe (Founder) of LUMORA SMART TECH. Bringing reliable, architectural smart-home automation PAN India."
+        description="Meet Sneha Sankhe (Founder & Lead Architect) and Rohit Narkar (Head of Operations) at LUMORA SMART TECH. Bringing reliable, architectural smart-home automation PAN India."
       />
 
       {/* Hero Header */}
@@ -66,7 +66,7 @@ export default function About() {
               </p>
             </div>
 
-            {/* Right: Founder Portrait Card (Kunal Sankhe) */}
+            {/* Right: Founder Portrait Card (Sneha Sankhe) */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl bg-gradient-to-b from-[#071428] via-charcoal-900 to-[#040B16] border border-amber-gold/35 overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.8)] group">
                 <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-charcoal-950">
@@ -76,18 +76,17 @@ export default function About() {
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#040B16] via-[#040B16]/25 to-transparent" />
-
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-[#02060D]/85 backdrop-blur-md border border-amber-gold/45 text-[11px] font-mono uppercase tracking-widest text-amber-gold">
-                      Founder • Est. {COMPANY_FACTS.founded}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="p-6 sm:p-7 space-y-2 border-t border-white/10">
-                  <span className="text-xs font-mono uppercase tracking-widest text-cyan-electric">
-                    Founder &amp; Visionary
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-mono uppercase tracking-widest text-cyan-electric">
+                      Founder &amp; Lead Architect
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-amber-gold/10 border border-amber-gold/35 text-[11px] font-mono uppercase tracking-wider text-amber-gold">
+                      300+ Homes Shaped
+                    </span>
+                  </div>
                   <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
                     {COMPANY_FACTS.founder}
                   </h3>
@@ -101,7 +100,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Leadership Team Section (Kunal Sankhe, Sneha Sankhe, Rohit Narkar) */}
+      {/* Leadership Team Section (Sneha Sankhe & Rohit Narkar) */}
       <section className="py-20 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -112,11 +111,11 @@ export default function About() {
               The People Behind Lumora Smart Tech
             </h2>
             <p className="mt-3 text-slate-300 text-sm sm:text-base">
-              Combining smart-home engineering, architectural sensibility, and 15+ years of operational execution to deliver seamless residences across India.
+              Combining architectural expertise across 300+ homes with 15+ years of operational leadership to deliver seamless residences across India.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {LEADERSHIP_TEAM.map((member) => {
               const isAmber = member.accent === 'amber';
               return (
@@ -126,7 +125,7 @@ export default function About() {
                     isAmber ? 'border-amber-gold/35' : 'border-cyan-electric/35'
                   } overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.75)] flex flex-col group`}
                 >
-                  <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-charcoal-950">
+                  <div className="relative aspect-[4/4.4] w-full overflow-hidden bg-charcoal-950">
                     <img
                       src={member.photo}
                       alt={`${member.name} — ${member.role} at ${COMPANY_FACTS.name}`}
@@ -134,28 +133,28 @@ export default function About() {
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#040B16] via-[#040B16]/25 to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <span
-                        className={`px-3 py-1 rounded-full bg-[#02060D]/85 backdrop-blur-md border text-[11px] font-mono uppercase tracking-widest ${
-                          isAmber
-                            ? 'border-amber-gold/45 text-amber-gold'
-                            : 'border-cyan-electric/45 text-cyan-electric'
-                        }`}
-                      >
-                        {member.badge}
-                      </span>
-                    </div>
                   </div>
 
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4 border-t border-white/10">
                     <div className="space-y-2">
-                      <span
-                        className={`text-xs font-mono uppercase tracking-widest ${
-                          isAmber ? 'text-amber-gold' : 'text-cyan-electric'
-                        }`}
-                      >
-                        {member.role}
-                      </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`text-xs font-mono uppercase tracking-widest ${
+                            isAmber ? 'text-amber-gold' : 'text-cyan-electric'
+                          }`}
+                        >
+                          {member.role}
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full bg-white/5 border text-[11px] font-mono uppercase tracking-wider ${
+                            isAmber
+                              ? 'border-amber-gold/40 text-amber-gold'
+                              : 'border-cyan-electric/40 text-cyan-electric'
+                          }`}
+                        >
+                          {member.badge}
+                        </span>
+                      </div>
                       <h3 className="text-2xl font-display font-extrabold text-white">
                         {member.name}
                       </h3>
@@ -171,6 +170,37 @@ export default function About() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Center Walkthrough Video Section */}
+      <section className="py-20 bg-charcoal-900/70 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-gold/10 border border-amber-gold/30 text-amber-gold text-xs font-semibold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Inside Lumora</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+              Experience Center Walkthrough
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300">
+              Take a guided tour through our live smart-home showcase — see our architectural lighting, motorized drapery, climate control, and tactile keypads in action.
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-amber-gold/35 bg-charcoal-950 shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/assets/spaces/living-garden-villa.jpg"
+              className="w-full aspect-video object-cover bg-black"
+            >
+              <source src="/assets/videos/lumora-experience-center.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video playback.
+            </video>
           </div>
         </div>
       </section>

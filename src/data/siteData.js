@@ -10,8 +10,8 @@
 export const COMPANY_FACTS = {
   name: 'LUMORA SMART TECH',
   shortName: 'Lumora Smart Tech',
-  founder: 'Kunal Sankhe',
-  founderPhoto: '/assets/reference/founder-kunal-sankhe.jpg',
+  founder: 'Sneha Sankhe',
+  founderPhoto: '/assets/reference/team-sneha-sankhe.jpg',
   founded: 2025,
   serviceArea: 'PAN India',
   positioning:
@@ -571,9 +571,9 @@ export const SAMPLE_PROJECTS = [
     roomType: 'Living Room',
     productsUsed: ['Smart Keypads', 'Smart Curtain Motors'],
     productsSummary: 'Smart Keypads + Curtain Motors',
-    image: '/assets/reference/hero-evening-living.jpg',
+    image: '/assets/spaces/living-warm-chandelier.jpg',
     description:
-      'Retrofitted an existing 3 BHK apartment with matte black scene keypads and whisper-quiet dual curtain tracks overlooking the skyline — completed with zero wall rewiring.',
+      'Retrofitted an existing 3 BHK apartment with matte black scene keypads and whisper-quiet dual curtain tracks with warm layered cove and chandelier dimming — completed with zero wall rewiring.',
     isPlaceholder: true,
   },
   {
@@ -585,9 +585,9 @@ export const SAMPLE_PROJECTS = [
     roomType: 'Bedroom',
     productsUsed: ['Climate Control', 'Smart Sensors'],
     productsSummary: 'Climate Control + Human Presence Sensors',
-    image: '/assets/reference/sensor-bathroom-active.jpg',
+    image: '/assets/spaces/master-bedroom-suite.jpg',
     description:
-      'Ceiling-mounted human presence sensors detect the moment someone steps into the dark bathroom and automatically turn on all warm cove, mirror, and vanity lights to the desired spa ambience.',
+      'Layered bedside keypad scenes paired with ceiling-mounted human presence sensors that automatically awaken warm cove, backlit mirror, and travertine spa bathroom lighting on entry.',
     isPlaceholder: true,
   },
   {
@@ -627,9 +627,23 @@ export const SAMPLE_PROJECTS = [
     roomType: 'Whole Home',
     productsUsed: ['Smart Keypads', 'Smart Curtain Motors', 'Climate Control', 'Smart Security', 'Smart Sensors'],
     productsSummary: 'Full product suite',
-    image: '/assets/reference/curtain-open.jpg',
+    image: '/assets/spaces/living-garden-villa.jpg',
     description:
-      'Complete architectural integration across living, dining, bedrooms, and perimeter security with invisible dual-track curtain automation and remote app management.',
+      'Complete architectural integration across garden-facing living pavilion, dining, master suites, spa bathrooms, and perimeter security with concealed dual-track curtain automation and remote app management.',
+    isPlaceholder: true,
+  },
+  {
+    id: 'proj-spa-bathroom',
+    title: 'Presence-Activated Spa Bathroom',
+    city: 'Mumbai',
+    property: '4 BHK',
+    journey: 'New Build',
+    roomType: 'Bedroom',
+    productsUsed: ['Smart Sensors', 'Smart Keypads'],
+    productsSummary: 'Ceiling Presence Sensors + Cove & Mirror Dimming',
+    image: '/assets/spaces/spa-travertine-bathroom.jpg',
+    description:
+      'Travertine luxury master bathroom equipped with flush ceiling mmWave human presence sensors that illuminate backlit mirror, ceiling cove, shower niche, and under-vanity lighting automatically.',
     isPlaceholder: true,
   },
 ];
@@ -667,28 +681,18 @@ export const SAMPLE_FAQ = [
 
 // [PLACEHOLDER — @SampleFounderStory]
 export const SAMPLE_FOUNDER_STORY =
-  'Lumora Smart Tech was founded in 2025 by Kunal Sankhe on a simple belief: a smart home shouldn’t feel complicated.';
+  'Lumora Smart Tech was founded in 2025 by Sneha Sankhe on a simple belief: a smart home shouldn’t feel complicated.';
 
 export const LEADERSHIP_TEAM = [
   {
-    id: 'kunal-sankhe',
-    name: 'Kunal Sankhe',
-    role: 'Founder & Visionary',
-    badge: 'Founder • Est. 2025',
-    highlight: 'Product Vision & Smart-Home Engineering',
-    photo: '/assets/reference/founder-kunal-sankhe.jpg',
-    accent: 'amber',
-    bio: 'Founded Lumora Smart Tech in 2025 to make architectural, wireless home automation effortless and dependable across Indian residences — uniting phone, keypad, and voice control without rewiring.',
-  },
-  {
     id: 'sneha-sankhe',
     name: 'Sneha Sankhe',
-    role: 'Co-Founder — Sales & Marketing',
-    badge: 'Architect • 300+ Homes Shaped',
-    highlight: 'Architectural Design, Sales & Marketing',
+    role: 'Founder & Lead Architect',
+    badge: 'Founder • 300+ Homes Shaped',
+    highlight: 'Architecture, Vision, Sales & Marketing',
     photo: '/assets/reference/team-sneha-sankhe.jpg',
-    accent: 'cyan',
-    bio: 'An architect by profession who has helped shape over 300+ homes, Sneha bridges interior design and smart-home technology — ensuring every Lumora keypad, curtain track, and lighting scene elevates the architecture while leading Sales & Marketing.',
+    accent: 'amber',
+    bio: 'An architect by profession who has helped shape over 300+ homes, Sneha founded Lumora Smart Tech to bridge interior architecture and wireless smart-home technology — ensuring every keypad, curtain track, and lighting scene elevates the space while leading brand vision, sales, and marketing.',
   },
   {
     id: 'rohit-narkar',
@@ -697,7 +701,7 @@ export const LEADERSHIP_TEAM = [
     badge: '15+ Years Experience',
     highlight: 'PAN-India Execution & Commissioning',
     photo: '/assets/reference/team-rohit-narkar.jpg',
-    accent: 'amber',
+    accent: 'cyan',
     bio: 'Bringing over 15+ years of operational and delivery leadership, Rohit oversees site assessments, technician training, quality assurance, and seamless PAN-India installation handovers.',
   },
 ];

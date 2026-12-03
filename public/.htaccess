@@ -2,6 +2,7 @@
   AddType text/javascript .js .mjs
   AddType text/css .css
   AddType image/webp .webp
+  AddType video/mp4 .mp4
 </IfModule>
 
 <IfModule mod_headers.c>

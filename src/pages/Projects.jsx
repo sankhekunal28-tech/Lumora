@@ -53,7 +53,72 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* 1. BEFORE / AFTER RENOVATION SLIDER (@Interaction8) */}
+      {/* 1. EXPERIENCE CENTER & SMART LIVING VIDEO SHOWCASE */}
+      <section className="py-16 md:py-20 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-electric">
+                Live Video Showcase
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mt-2">
+                See Lumora Living in Motion
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-slate-300 max-w-md">
+              Watch our Experience Center walkthrough and see how lighting, curtains, and architectural keypads respond seamlessly in real spaces.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Primary Experience Center Walkthrough */}
+            <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-amber-gold/35 bg-charcoal-900 shadow-2xl flex flex-col">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster="/assets/spaces/living-garden-villa.jpg"
+                className="w-full aspect-video object-cover bg-black"
+              >
+                <source src="/assets/videos/lumora-experience-center.mp4" type="video/mp4" />
+              </video>
+              <div className="p-5 border-t border-white/10">
+                <div className="text-xs font-mono uppercase tracking-wider text-amber-gold">
+                  Guided Tour • Lumora Smart Tech
+                </div>
+                <h3 className="text-lg font-display font-bold text-white mt-1">
+                  Lumora Experience Center Walkthrough
+                </h3>
+              </div>
+            </div>
+
+            {/* Smart Living Motion Reel */}
+            <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-cyan-electric/35 bg-charcoal-900 shadow-2xl flex flex-col">
+              <video
+                controls
+                playsInline
+                muted
+                loop
+                preload="metadata"
+                poster="/assets/spaces/living-warm-chandelier.jpg"
+                className="w-full aspect-video lg:flex-1 object-cover bg-black"
+              >
+                <source src="/assets/videos/lumora-smart-living-reel.mp4" type="video/mp4" />
+              </video>
+              <div className="p-5 border-t border-white/10">
+                <div className="text-xs font-mono uppercase tracking-wider text-cyan-electric">
+                  Ambient Scenes • Lighting &amp; Drapery
+                </div>
+                <h3 className="text-lg font-display font-bold text-white mt-1">
+                  Smart Home Atmosphere Reel
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. BEFORE / AFTER RENOVATION SLIDER (@Interaction8) */}
       <section className="py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BeforeAfterSlider />
