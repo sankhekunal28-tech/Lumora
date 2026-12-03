@@ -70,9 +70,9 @@ export default function Projects() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="max-w-5xl mx-auto">
             {/* Primary Experience Center Walkthrough */}
-            <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-amber-gold/35 bg-charcoal-900 shadow-2xl flex flex-col">
+            <div className="rounded-3xl overflow-hidden border border-amber-gold/35 bg-charcoal-900 shadow-2xl flex flex-col">
               <video
                 controls
                 playsInline
@@ -88,29 +88,6 @@ export default function Projects() {
                 </div>
                 <h3 className="text-lg font-display font-bold text-white mt-1">
                   Lumora Experience Center Walkthrough
-                </h3>
-              </div>
-            </div>
-
-            {/* Smart Living Motion Reel */}
-            <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-cyan-electric/35 bg-charcoal-900 shadow-2xl flex flex-col">
-              <video
-                controls
-                playsInline
-                muted
-                loop
-                preload="metadata"
-                poster="/assets/spaces/living-warm-chandelier.jpg"
-                className="w-full aspect-video lg:flex-1 object-cover bg-black"
-              >
-                <source src="/assets/videos/lumora-smart-living-reel.mp4" type="video/mp4" />
-              </video>
-              <div className="p-5 border-t border-white/10">
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-electric">
-                  Ambient Scenes • Lighting &amp; Drapery
-                </div>
-                <h3 className="text-lg font-display font-bold text-white mt-1">
-                  Smart Home Atmosphere Reel
                 </h3>
               </div>
             </div>
